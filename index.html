@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFM - Madrasa Fund Manager</title>
+    <meta name="description" content="Secure and modern Madrasa Financial Record Management System">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Standard Theme variables */
+            --sidebar-light: #0f172a;
+            /* Main sidebar color in image is dark */
+            --sidebar-active: #064e3b;
+            --sidebar-text: #94a3b8;
+            --sidebar-hover: #1e293b;
+
+            --primary: #059669;
+            --primary-dark: #065f46;
+            --primary-light: #d1fae5;
+            --secondary: #d97706;
+            --secondary-light: #fef3c7;
+            --accent: #10b981;
+
+            /* Landing Page variables based on the requested design - DEFAULT LIGHT */
+            --brand-purple: #8b5cf6;
+            --brand-purple-dark: #7c3aed;
+            --brand-cyan: #06b6d4;
+            --landing-bg: #f8fafc;
+            --landing-text: #0f172a;
+            --landing-muted: #475569;
+            --landing-gradient: radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.1), transparent 25%), radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.1), transparent 25%), linear-gradient(to bottom, rgba(241, 245, 249, 0.5), rgba(248, 250, 252, 1));
+            --landing-nav-bg: rgba(255, 255, 255, 0.8);
+            --landing-border: rgba(0, 0, 0, 0.05);
+            --landing-grid: rgba(0, 0, 0, 0.05);
+
+            /* Light/Dark mode vars for Dashboard */
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-theme {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            --primary-light: #064e3b;
+
+            /* Landing Page variables - DARK MODE */
+            --landing-bg: #09090b;
+            --landing-text: #f8fafc;
+            --landing-muted: #94a3b8;
+            --landing-gradient: radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%), radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.15), transparent 25%), linear-gradient(to bottom, rgba(15, 23, 42, 0.8), rgba(9, 9, 11, 1));
+            --landing-nav-bg: rgba(9, 9, 11, 0.8);
+            --landing-border: rgba(255, 255, 255, 0.05);
+            --landing-grid: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        #app {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        /* -------------- LANDING PAGE SPECIFIC -------------- */
+        .landing-body {
+            background-color: var(--landing-bg);
+            background-image: var(--landing-gradient);
+            color: var(--landing-text);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        .landing-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            background: var(--landing-nav-bg);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--landing-border);
+        }
+
+        .landing-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--brand-purple);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .landing-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .landing-links a {
+            color: var(--landing-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .landing-links a:hover {
+            color: white;
+        }
+
+        .landing-actions .sign-in-btn {
+            background: linear-gradient(135deg, var(--brand-purple), var(--brand-purple-dark));
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .landing-actions .sign-in-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .landing-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12rem 2rem 8rem;
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+        }
+
+        .hero-highlight {
+            color: var(--brand-cyan);
+            background: linear-gradient(to right, var(--brand-cyan), #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--landing-muted);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn-landing-primary {
+            background: linear-gradient(135deg, var(--brand-purple), var(--brand-purple-dark));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 999px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px 0 rgba(139, 92, 246, 0.39);
+        }
+
+        .btn-landing-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn-landing-secondary {
+            background: transparent;
+            color: var(--landing-text);
+            padding: 1rem 2.5rem;
+            border-radius: 999px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 1px solid var(--landing-border);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn-landing-secondary:hover {
+            background: var(--landing-grid);
+            border-color: var(--landing-text);
+        }
+
+        .tech-grids {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-size: 80px 80px;
+            background-image:
+                linear-gradient(to right, var(--landing-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--landing-grid) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 10%, transparent 60%);
+            -webkit-mask-image: radial-gradient(circle at center, black 10%, transparent 60%);
+            z-index: 1;
+        }
+
+        /* -------------- LOGIN AND DASHBOARD -------------- */
+
+        /* Auth */
+        .auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, var(--primary-light), transparent),
+                radial-gradient(circle at bottom left, var(--secondary-light), transparent);
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.5s ease-out;
+            color: var(--text-main);
+        }
+
+        /* Nav & Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-light);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 0;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .menu-item {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            color: white;
+            background: var(--sidebar-hover);
+        }
+
+        .menu-item.active {
+            color: white;
+            background: var(--sidebar-active);
+            border-left: 4px solid var(--primary);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 0 1.5rem;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem 3rem;
+            background-color: var(--bg-main);
+            overflow-y: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .trend {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        /* Tables */
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .transaction-table th {
+            background: var(--bg-main);
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        .transaction-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-income {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-expense {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Helpers */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* Segmented Control for Transaction Type */
+        .type-toggle {
+            display: flex;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            padding: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-theme .type-toggle {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .type-option {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            color: var(--text-muted);
+        }
+
+        .type-option.active {
+            background: var(--bg-card);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: var(--text-main);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loader-container {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: opacity 0.5s;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--primary-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="light-theme">
+    <div id="app"></div>
+
+    <div class="loader-container" id="global-loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Modal Template -->
+    <div id="modal-backdrop" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 style="color: var(--text-main); font-size: 1.5rem;">New Transaction</h2>
+                <button type="button" class="close-btn" id="close-modal-x"><svg width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg></button>
+            </div>
+
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="type-toggle">
+                        <div class="type-option active" id="type-income" onclick="setType('income')">Income</div>
+                        <div class="type-option" id="type-expense" onclick="setType('expense')">Expense</div>
+                    </div>
+                    <input type="hidden" id="t-type" value="income">
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="t-category" required>
+                        <option value="Zakat">Zakat</option>
+                        <option value="Fitrana">Fitrana</option>
+                        <option value="Sadaqah">Sadaqah</option>
+                        <option value="General">General Donation</option>
+                        <option value="Staff Salary">Staff Salary</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Utilities">Utilities</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="t-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₨)</label>
+                    <input type="number" id="t-amount" required placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="t-desc" rows="2" placeholder="Details..."></textarea>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; border-radius: 8px; padding: 1rem;">Save Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function setType(type) {
+            document.getElementById('t-type').value = type;
+            if (type === 'income') {
+                document.getElementById('type-income').classList.add('active');
+                document.getElementById('type-expense').classList.remove('active');
+            } else {
+                document.getElementById('type-expense').classList.add('active');
+                document.getElementById('type-income').classList.remove('active');
+            }
+        }
+
+        const Store = {
+            state: {
+                view: 'landing', // 'landing', 'login', 'dashboard'
+                user: JSON.parse(localStorage.getItem('mfm_user')) || null,
+                transactions: JSON.parse(localStorage.getItem('mfm_transactions')) || [
+                    { id: 1, type: 'income', category: 'Zakat', amount: 50000, date: '2024-03-15', description: 'Annual Zakat' },
+                    { id: 2, type: 'income', category: 'Sadaqah', amount: 5000, date: '2024-03-18', description: 'Friday Collection' },
+                    { id: 3, type: 'expense', category: 'Maintenance', amount: 12000, date: '2024-03-20', description: 'Roof Repair' }
+                ],
+                theme: localStorage.getItem('mfm_theme') || 'light'
+            },
+            listeners: [],
+            subscribe(cb) { this.listeners.push(cb); },
+            notify() {
+                this.listeners.forEach(cb => cb(this.state));
+                localStorage.setItem('mfm_user', JSON.stringify(this.state.user));
+                localStorage.setItem('mfm_transactions', JSON.stringify(this.state.transactions));
+                localStorage.setItem('mfm_theme', this.state.theme);
+            },
+            setView(view) { this.state.view = view; this.notify(); },
+            login(name) { this.state.user = { name }; this.state.view = 'dashboard'; this.notify(); },
+            logout() { this.state.user = null; this.state.view = 'landing'; this.notify(); },
+            addTransaction(t) {
+                this.state.transactions.unshift({ id: Date.now(), date: new Date().toISOString().split('T')[0], ...t });
+                this.notify();
+            },
+            deleteTransaction(id) {
+                this.state.transactions = this.state.transactions.filter(t => t.id !== id);
+                this.notify();
+            },
+            toggleTheme() {
+                this.state.theme = this.state.theme === 'light' ? 'dark' : 'light';
+                this.notify();
+            },
+            getStats() {
+                return this.state.transactions.reduce((acc, t) => {
+                    const amt = parseFloat(t.amount);
+                    if (t.type === 'income') {
+                        acc.total += amt;
+                        acc[t.category.toLowerCase()] = (acc[t.category.toLowerCase()] || 0) + amt;
+                    } else {
+                        acc.total -= amt;
+                        acc.expenses += amt;
+                    }
+                    return acc;
+                }, { total: 0, zakat: 0, fitrana: 0, sadaqah: 0, general: 0, expenses: 0 });
+            }
+        };
+
+        const UI = {
+            init() {
+                // If user is logged in natively skip to dashboard
+                if (Store.state.user) {
+                    Store.state.view = 'dashboard';
+                }
+
+                this.render();
+                Store.subscribe(() => this.render());
+                setTimeout(() => {
+                    const loader = document.getElementById('global-loader');
+                    if (loader) {
+                        loader.style.opacity = '0';
+                        setTimeout(() => loader.style.display = 'none', 500);
+                    }
+                }, 800);
+            },
+
+            render() {
+                const app = document.getElementById('app');
+
+                if (Store.state.view === 'landing') {
+                    document.body.className = Store.state.theme + '-theme landing-body';
+                    app.innerHTML = this.landingHTML();
+                    this.bindLanding();
+                } else if (Store.state.view === 'login') {
+                    document.body.className = Store.state.theme + '-theme';
+                    app.innerHTML = this.loginHTML();
+                    this.bindLogin();
+                } else {
+                    document.body.className = Store.state.theme + '-theme';
+                    app.innerHTML = this.dashboardHTML();
+                    this.bindDashboard();
+                }
+            },
+
+            landingHTML() {
+                return `
+                    <div class="tech-grids"></div>
+                    <nav class="landing-nav">
+                        <a href="#" class="landing-logo">MFM</a>
+                        <div class="landing-links">
+                            <a href="#">Home</a>
+                            <a href="#">Fund Portal</a>
+                            <a href="#">Records</a>
+                            <a href="#">Donors</a>
+                            <a href="#">Reports</a>
+                        </div>
+                        <div class="landing-actions" style="display:flex; align-items:center; gap:1rem;">
+                            <button id="theme-btn-landing" class="btn btn-outline" style="padding: 0.5rem; border: none; font-size: 1.25rem;">🌓</button>
+                            <button id="go-to-login" class="sign-in-btn">Sign In</button>
+                        </div>
+                    </nav>
+
+                    <div class="landing-hero container">
+                        <h1 class="hero-title">Unlock Your Madrasa's <span class="hero-highlight">Financial Destiny</span></h1>
+                        <p class="hero-subtitle">The all-in-one platform to find funds, master records, and track top-tier daily expenses seamlessly.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-landing-primary" id="explore-btn">Explore Funds</button>
+                            <button class="btn-landing-secondary">Preparation Guide</button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            loginHTML() {
+                return `
+                    <div class="auth-container">
+                        <div class="auth-card">
+                            <div style="text-align:center; margin-bottom: 2rem;">
+                                <h1 style="color: var(--primary); font-size: 2rem;">MFM</h1>
+                                <p style="color: var(--text-muted);">Secure Login</p>
+                            </div>
+                            <form id="login-form">
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" value="admin" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <input type="password" value="password" required>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; gap:1rem; margin-bottom: 1.5rem;">
+                                    <button type="button" id="back-to-landing" class="btn btn-outline" style="width:100%;">Back</button>
+                                    <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+                                </div>
+                                <div style="position: relative; text-align: center; margin-bottom: 1.5rem;">
+                                    <hr style="border-top: 1px solid var(--border); border-bottom: none;">
+                                    <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--bg-card); padding: 0 0.5rem; color: var(--text-muted); font-size: 0.875rem;">OR</span>
+                                </div>
+                                <button type="button" id="google-login-btn" class="btn btn-outline" style="width: 100%; display: flex; justify-content: center; gap: 0.75rem;">
+                                    <img src="https://www.google.com/favicon.ico" width="16" alt="Google">
+                                    Sign in with Google
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            },
+
+            dashboardHTML() {
+                const stats = Store.getStats();
+                return `
+                    <div class="dashboard-layout">
+                        <aside class="sidebar">
+                            <div class="sidebar-logo">MFM</div>
+                            <div class="sidebar-menu">
+                                <a href="#" class="menu-item active">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                    Dashboard
+                                </a>
+                                <a href="#" class="menu-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3v3n0 0H7n10 0v14a2 2 0 01-2 2H9a2 2 0 01-2-2V6a2 2 0 012-2h6z"></path><path d="M7 8h10M7 12h10M7 16h10"></path></svg>
+                                    Transactions
+                                </a>
+                                <a href="#" class="menu-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                                    Categories
+                                </a>
+                                <a href="#" class="menu-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                                    Reports
+                                </a>
+                            </div>
+                            <div class="sidebar-footer">
+                                <a href="#" id="logout-btn" class="menu-item">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                    Logout
+                                </a>
+                            </div>
+                        </aside>
+                        
+                        <main class="main-content">
+                            <div class="topbar">
+                                <div class="page-header">
+                                    <h1>Dashboard</h1>
+                                    <p>Welcome back, ${Store.state.user.name}</p>
+                                </div>
+                                <div class="topbar-actions">
+                                    <button id="theme-btn" style="background:none; border:none; cursor:pointer; color:var(--text-muted);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+                                    <button id="add-btn" class="btn btn-primary" style="background:var(--sidebar-light);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> New Transaction</button>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-grid">
+                                <div class="card stat-card">
+                                    <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                                    </div>
+                                    <h3>Total Balance</h3>
+                                    <div class="value">₨ ${stats.total.toLocaleString()}</div>
+                                    <div class="trend" style="color: var(--success);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Stable</div>
+                                </div>
+                                
+                                <div class="card stat-card">
+                                    <div class="stat-icon" style="background: #eef2ff; color: #4f46e5;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    </div>
+                                    <h3>Total Income</h3>
+                                    <div class="value">₨ ${(stats.zakat + stats.sadaqah + stats.general + stats.fitrana).toLocaleString()}</div>
+                                    <div class="trend" style="color: var(--success);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Monthly</div>
+                                </div>
+
+                                <div class="card stat-card">
+                                    <div class="stat-icon" style="background: #fee2e2; color: #dc2626;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+                                    </div>
+                                    <h3>Total Expenses</h3>
+                                    <div class="value">₨ ${stats.expenses.toLocaleString()}</div>
+                                    <div class="trend" style="color: var(--danger);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg> Spent</div>
+                                </div>
+                                
+                                <div class="card stat-card">
+                                    <div class="stat-icon" style="background: #fdf2f8; color: #db2777;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                    </div>
+                                    <h3>Zakat Fund</h3>
+                                    <div class="value">₨ ${stats.zakat.toLocaleString()}</div>
+                                    <div class="trend" style="color: var(--text-muted);">Restricted Fund</div>
+                                </div>
+                            </div>
+                        <div style="display:flex; justify-content: space-between; align-items: center; margin: 2rem 0 1rem;">
+                            <h2 style="color: var(--text-main)">History</h2>
+                            <button id="add-btn" class="btn btn-primary">+ Add New</button>
+                        </div>
+                        <table class="transaction-table">
+                            <thead><tr><th>Date</th><th>Info</th><th>Cat</th><th>Type</th><th>Amount</th><th></th></tr></thead>
+                            <tbody>
+                                ${Store.state.transactions.map(t => `
+                                    <tr>
+                                        <td>${t.date}</td>
+                                        <td>${t.description}</td>
+                                        <td>${t.category}</td>
+                                        <td><span class="badge badge-${t.type}">${t.type}</span></td>
+                                        <td style="font-weight:700; color: ${t.type === 'income' ? 'var(--success)' : 'var(--danger)'}">₨ ${t.amount.toLocaleString()}</td>
+                                        <td><button onclick="if(confirm('Delete?')) Store.deleteTransaction(${t.id})" style="background:none; border:none; cursor:pointer;">🗑️</button></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        </main>
+                    </div>
+                `;
+            },
+
+
+            bindLanding() {
+                const btn = document.getElementById('go-to-login');
+                if (btn) btn.onclick = () => Store.setView('login');
+
+                const exp = document.getElementById('explore-btn');
+                if (exp) exp.onclick = () => {
+                    if (Store.state.user) Store.setView('dashboard');
+                    else Store.setView('login');
+                }
+
+                const themeBtn = document.getElementById('theme-btn-landing');
+                if (themeBtn) themeBtn.onclick = () => Store.toggleTheme();
+            },
+
+            bindLogin() {
+                document.getElementById('login-form').onsubmit = (e) => {
+                    e.preventDefault();
+                    Store.login('Admin');
+                }
+                document.getElementById('back-to-landing').onclick = () => {
+                    Store.setView('landing');
+                }
+                document.getElementById('google-login-btn').onclick = () => {
+                    Store.login('Hassan (Google User)');
+                }
+            },
+
+            bindDashboard() {
+                document.getElementById('logout-btn').onclick = () => Store.logout();
+                document.getElementById('theme-btn').onclick = () => Store.toggleTheme();
+
+                const openModalBtn = document.getElementById('add-btn');
+                const modal = document.getElementById('modal-backdrop');
+                const closeModalBtn = document.getElementById('close-modal-x');
+                const dateInput = document.getElementById('t-date');
+
+                if (openModalBtn) {
+                    openModalBtn.onclick = () => {
+                        modal.style.display = 'flex';
+                        // Pre-fill today's date
+                        if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+                    }
+                }
+                if (closeModalBtn) {
+                    closeModalBtn.onclick = () => modal.style.display = 'none';
+                }
+
+                document.getElementById('transaction-form').onsubmit = (e) => {
+                    e.preventDefault();
+
+                    let dateVal = document.getElementById('t-date').value;
+                    if (!dateVal) dateVal = new Date().toISOString().split('T')[0];
+
+                    Store.addTransaction({
+                        type: document.getElementById('t-type').value,
+                        category: document.getElementById('t-category').value,
+                        amount: parseFloat(document.getElementById('t-amount').value),
+                        date: dateVal,
+                        description: document.getElementById('t-desc').value
+                    });
+
+                    document.getElementById('transaction-form').reset();
+                    setType('income'); // reset type specifically
+                    modal.style.display = 'none';
+                }
+            }
+        };
+
+        UI.init();
+        window.Store = Store; // for inline delete
+    </script>
+</body>
+
+</html>
